@@ -29,5 +29,9 @@ async function run() {
 
     const productCollection = client.db('Ema-jhonDB').collection('products');
 
+    app.get('/products', async(req, res) => {
+
+      res.send([]);
+    })
   } finally {}
 }
