@@ -32,8 +32,11 @@ async function run() {
     app.get('/products', async(req, res) => {
       const page = parseInt(req.query.page);
       const size = parseInt(req.query.size);
+        const result = await productCollection.find()
+        .skip(page*size)
 
-      res.send([]);
+        .toArray();
+        res.send(result);
     })
   } finally {}
 }
