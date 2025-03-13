@@ -34,9 +34,10 @@ async function run() {
       const size = parseInt(req.query.size);
         const result = await productCollection.find()
         .skip(page*size)
-
+        .limit(size)
         .toArray();
         res.send(result);
     })
+
   } finally {}
 }
