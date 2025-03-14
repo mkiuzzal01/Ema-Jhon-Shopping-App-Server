@@ -39,5 +39,10 @@ async function run() {
         res.send(result);
     })
 
+    app.get('/productsCount', async (req,res)=>{
+      const count = await productCollection.estimatedDocumentCount()
+
+      res.send({ count: 0 });
+    })
   } finally {}
 }
