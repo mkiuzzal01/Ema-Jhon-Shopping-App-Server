@@ -43,6 +43,11 @@ async function run() {
       const count = await productCollection.estimatedDocumentCount()
       res.send({count});
     })
+    
+    app.post('/productsById', async (req,res)=>{
+      const ids = req.body;
 
+      res.send([]);
+    })
   } finally {}
 }
