@@ -46,6 +46,8 @@ async function run() {
     
     app.post('/productsById', async (req,res)=>{
       const ids = req.body;
+      console.log(ids);
+      const idsWithObjectId = ids.map(id=> new ObjectId(id));
 
       res.send([]);
     })
