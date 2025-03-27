@@ -48,6 +48,7 @@ async function run() {
       const ids = req.body;
       console.log(ids);
       const idsWithObjectId = ids.map(id=> new ObjectId(id));
+      const query = {
 
       res.send([]);
     })
