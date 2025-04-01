@@ -49,6 +49,11 @@ async function run() {
       console.log(ids);
       const idsWithObjectId = ids.map(id=> new ObjectId(id));
       const query = {
+        _id:{
+          $in:idsWithObjectId
+        }
+      }
+      console.log(idsWithObjectId);
 
       res.send([]);
     })
