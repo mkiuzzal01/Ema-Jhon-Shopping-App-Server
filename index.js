@@ -54,8 +54,11 @@ async function run() {
         }
       }
       console.log(idsWithObjectId);
-
-      res.send([]);
+      const result = await productCollection.find(query).toArray();
+      res.send(result);
+      // console.log(result);
     })
+
+
   } finally {}
 }
