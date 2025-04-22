@@ -72,3 +72,8 @@ run().catch(console.dir);
 
 app.get('/', (req, res) =>{
     res.send('john is busy shopping')
+})
+
+app.listen(port, () =>{
+    console.log(`ema john server is running on port: ${port}`);
+})
