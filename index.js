@@ -30,8 +30,8 @@ async function run() {
     const productCollection = client.db('Ema-jhonDB').collection('products');
 
     app.get('/products', async(req, res) => {
-      const page = parseInt(req.query.page);
-      const size = parseInt(req.query.size);
+      const page = Math.max(0, parseInt(req.query.page, 10) || 0);
+      const size = Math.min(100, Math.max(1, parseInt(req.query.size, 10) || 10));
         const result = await productCollection.find()
         .skip(page*size)
         .limit(size)
