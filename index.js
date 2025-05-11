@@ -29,7 +29,8 @@ async function run() {
 
     const productCollection = client.db('Ema-jhonDB').collection('products');
 
-    app.get('/products', async(req, res) => {
+    app.get('/products', async (req, res) => {
+      try {
       const page = Math.max(0, parseInt(req.query.page, 10) || 0);
       const size = Math.min(100, Math.max(1, parseInt(req.query.size, 10) || 10));
         const result = await productCollection.find()
@@ -37,7 +38,10 @@ async function run() {
         .limit(size)
         .toArray();
         res.send(result);
-    })
+      } catch (err) {
+        res.status(500).send({ error: 'Failed to load products' });
+      }
+    });
 
     app.get('/productsCount', async (req,res)=>{
       const count = await productCollection.estimatedDocumentCount()
