@@ -43,10 +43,14 @@ async function run() {
       }
     });
 
-    app.get('/productsCount', async (req,res)=>{
-      const count = await productCollection.estimatedDocumentCount()
-      res.send({count});
-    })
+    app.get('/productsCount', async (req, res) => {
+      try {
+        const count = await productCollection.estimatedDocumentCount();
+        res.send({ count });
+      } catch (err) {
+        res.status(500).send({ error: 'Failed to count products' });
+      }
+    });
     
     app.post('/productsById', async (req,res)=>{
       const ids = req.body;
