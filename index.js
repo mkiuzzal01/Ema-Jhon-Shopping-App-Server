@@ -53,8 +53,10 @@ async function run() {
     });
     
     app.post('/productsById', async (req,res)=>{
-      const ids = req.body;
-      console.log(ids);
+      const ids = Array.isArray(req.body) ? req.body : [];
+      if (!ids.length) {
+        return res.send([]);
+      }
       const idsWithObjectId = ids.map(id=> new ObjectId(id));
       const query = {
         _id:{
