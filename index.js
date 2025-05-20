@@ -57,7 +57,8 @@ async function run() {
       if (!ids.length) {
         return res.send([]);
       }
-      const idsWithObjectId = ids.map(id=> new ObjectId(id));
+      const validIds = ids.filter(id => ObjectId.isValid(id));
+      const idsWithObjectId = validIds.map(id => new ObjectId(id));
       const query = {
         _id:{
           $in:idsWithObjectId
