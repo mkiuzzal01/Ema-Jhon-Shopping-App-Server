@@ -64,10 +64,12 @@ async function run() {
           $in:idsWithObjectId
         }
       }
-      console.log(idsWithObjectId);
-      const result = await productCollection.find(query).toArray();
-      res.send(result);
-      // console.log(result);
+      try {
+        const result = await productCollection.find(query).toArray();
+        res.send(result);
+      } catch (err) {
+        res.status(500).send({ error: 'Failed to fetch products by ID' });
+      }
     })
 
     // Send a ping to confirm a successful connection
