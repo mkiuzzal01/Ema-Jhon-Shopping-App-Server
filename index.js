@@ -83,6 +83,10 @@ async function run() {
 run().catch(console.dir);
 
 
+app.get('/health', (req, res) => {
+  res.send({ status: 'ok', service: 'ema-john-server' });
+});
+
 app.get('/', (req, res) =>{
     res.send('john is busy shopping')
 })
