@@ -33,8 +33,9 @@ async function run() {
       try {
       const page = Math.max(0, parseInt(req.query.page, 10) || 0);
       const size = Math.min(100, Math.max(1, parseInt(req.query.size, 10) || 10));
-        const result = await productCollection.find()
-        .skip(page*size)
+        const query = req.query.category ? { category: req.query.category } : {};
+        const result = await productCollection.find(query)
+        .skip(page * size)
         .limit(size)
         .toArray();
         res.send(result);
