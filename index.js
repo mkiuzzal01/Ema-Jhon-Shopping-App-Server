@@ -44,6 +44,21 @@ async function run() {
       }
     });
 
+    app.get('/products/:id', async (req, res) => {
+      try {
+        if (!ObjectId.isValid(req.params.id)) {
+          return res.status(400).send({ error: 'Invalid product id' });
+        }
+        const result = await productCollection.findOne({ _id: new ObjectId(req.params.id) });
+        if (!result) {
+          return res.status(404).send({ error: 'Product not found' });
+        }
+        res.send(result);
+      } catch (err) {
+        res.status(500).send({ error: 'Failed to load product' });
+      }
+    });
+
     app.get('/productsCount', async (req, res) => {
       try {
         const count = await productCollection.estimatedDocumentCount();
