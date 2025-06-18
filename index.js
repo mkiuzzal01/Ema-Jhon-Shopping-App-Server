@@ -1,3 +1,6 @@
+/**
+ * Ema-John Shopping App Express & MongoDB REST API.
+ */
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config()
