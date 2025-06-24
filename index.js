@@ -80,6 +80,9 @@ async function run() {
         return res.send([]);
       }
       const validIds = ids.filter(id => ObjectId.isValid(id));
+      if (!validIds.length) {
+        return res.send([]);
+      }
       const idsWithObjectId = validIds.map(id => new ObjectId(id));
       const query = {
         _id:{
