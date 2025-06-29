@@ -12,6 +12,18 @@ const port = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json({ limit: '100kb' }));
 
+function buildProductQuery(queryParams) {
+  const query = {};
+  if (queryParams.category) {
+    query.category = String(queryParams.category);
+  }
+  if (queryParams.search) {
+    const escaped = String(queryParams.search).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    query.name = { $regex: escaped, $options: 'i' };
+  }
+  return query;
+}
+
 
 
 if (!process.env.DB_USER || !process.env.DB_PASS) {
