@@ -52,7 +52,9 @@ async function run() {
       const page = Math.max(0, parseInt(req.query.page, 10) || 0);
       const size = Math.min(100, Math.max(1, parseInt(req.query.size, 10) || 10));
         const query = buildProductQuery(req.query);
+        const sortOption = req.query.sort === 'asc' ? { price: 1 } : req.query.sort === 'desc' ? { price: -1 } : {};
         const result = await productCollection.find(query)
+        .sort(sortOption)
         .skip(page * size)
         .limit(size)
         .toArray();
