@@ -1,3 +1,11 @@
 # Ema-John Shopping App Server
 
 Express and MongoDB Atlas REST API powering product pagination, search, category filtering, and cart product hydration for the Ema-John storefront.
+
+## API Endpoints
+- `GET /` — Service greeting
+- `GET /health` — Server health check
+- `GET /products?page=0&size=10&category=...&search=...&sort=asc|desc` — Paginated product list
+- `GET /products/:id` — Single product lookup
+- `GET /productsCount` — Total product count for pagination
+- `POST /productsById` — Fetch products matching an array of IDs
