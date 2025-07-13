@@ -9,3 +9,8 @@ Express and MongoDB Atlas REST API powering product pagination, search, category
 - `GET /products/:id` — Single product lookup
 - `GET /productsCount` — Total product count for pagination
 - `POST /productsById` — Fetch products matching an array of IDs
+
+## Validation & Safety
+- Bounds `page >= 0` and `1 <= size <= 100` with safe defaults (`page=0`, `size=10`)
+- Validates `ObjectId.isValid` before MongoDB queries
+- Escapes search regex patterns in `buildProductQuery`
