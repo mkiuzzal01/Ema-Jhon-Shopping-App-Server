@@ -14,3 +14,9 @@ Express and MongoDB Atlas REST API powering product pagination, search, category
 - Bounds `page >= 0` and `1 <= size <= 100` with safe defaults (`page=0`, `size=10`)
 - Validates `ObjectId.isValid` before MongoDB queries
 - Escapes search regex patterns in `buildProductQuery`
+
+## Environment Variables
+Copy `.env.example` to `.env` and set:
+- `DB_USER` — MongoDB Atlas username
+- `DB_PASS` — MongoDB Atlas password
+- `PORT` — Optional port (defaults to `5000`)
