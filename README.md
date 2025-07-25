@@ -20,3 +20,6 @@ Copy `.env.example` to `.env` and set:
 - `DB_USER` — MongoDB Atlas username
 - `DB_PASS` — MongoDB Atlas password
 - `PORT` — Optional port (defaults to `5000`)
+
+## Deployment
+Configured for Vercel Node.js deployment via `vercel.json`.
