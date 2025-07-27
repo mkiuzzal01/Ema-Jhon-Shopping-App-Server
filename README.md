@@ -23,3 +23,9 @@ Copy `.env.example` to `.env` and set:
 
 ## Deployment
 Configured for Vercel Node.js deployment via `vercel.json`.
+
+## Run Locally
+```bash
+npm install
+npm start
+```
